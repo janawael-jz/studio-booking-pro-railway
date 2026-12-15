@@ -1,0 +1,57 @@
+{
+  "name": "studio-court-booking-pro",
+  "version": "1.0.0",
+  "description": "Studio & Court Booking System - MERN capstone (React, Express, MongoDB)",
+  "main": "server/src/index.js",
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "start": "node server/src/index.js",
+    "dev:server": "nodemon server/src/index.js",
+    "dev:client": "npm --prefix client run dev",
+    "dev": "concurrently \"npm:dev:server\" \"npm:dev:client\"",
+    "build": "npm --prefix client install --include=dev && npm --prefix client run build",
+    "migrate": "node server/src/migrate.js",
+    "seed": "node server/src/seed.js --reset",
+    "test": "jest --runInBand"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": [
+      "**/server/tests/**/*.test.js"
+    ],
+    "setupFilesAfterEnv": [
+      "<rootDir>/server/tests/setup.js"
+    ],
+    "testTimeout": 60000
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cloudinary": "^2.11.0",
+    "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3",
+    "express-async-errors": "^3.1.1",
+    "express-mongo-sanitize": "^2.2.0",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^8.24.12",
+    "multer": "^2.5.0",
+    "node-cron": "^4.6.0",
+    "nodemailer": "^10.6.3",
+    "socket.io": "^4.8.4",
+    "swagger-ui-express": "^5.0.1",
+    "xss": "^1.0.17",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "concurrently": "^10.1.0",
+    "jest": "^30.5.2",
+    "mongodb-memory-server": "^11.4.0",
+    "nodemon": "^3.1.14",
+    "supertest": "^7.3.2"
+  }
+}

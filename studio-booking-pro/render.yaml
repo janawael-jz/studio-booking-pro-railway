@@ -1,0 +1,23 @@
+# Render Blueprint: one web service serves the API, WebSockets and the built React app over HTTPS.
+services:
+  - type: web
+    name: studio-court-booking
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: false          # deploys are triggered by the GitHub Actions pipeline (deploy hook)
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: TZ
+        value: Africa/Cairo
+      - key: MONGO_URI
+        sync: false            # paste your MongoDB Atlas connection string in the Render dashboard
+      - key: JWT_ACCESS_SECRET
+        generateValue: true
+      - key: CLIENT_ORIGINS
+        value: https://studio-court-booking.onrender.com
+      - key: CLOUDINARY_URL
+        sync: false            # optional (image hosting)
